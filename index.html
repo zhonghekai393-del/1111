@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网络基础刷题</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d9e1ea;
+      --blue: #1f6feb;
+      --blue-dark: #184f9f;
+      --green: #117a44;
+      --red: #b42318;
+      --amber: #946200;
+      --soft-blue: #eaf2ff;
+      --soft-green: #e9f8ef;
+      --soft-red: #fff0ee;
+      --shadow: 0 14px 32px rgba(16, 24, 40, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, #eef4fb 0, var(--bg) 310px),
+        var(--bg);
+      font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 34px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(31, 111, 235, .12);
+    }
+
+    .mark svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--blue);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn, .select {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    }
+
+    .btn.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn.icon {
+      width: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 284px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+      overflow: hidden;
+    }
+
+    .stats {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fbfcfe;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress {
+      height: 10px;
+      background: #edf1f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), #12b76a);
+      transition: width .2s ease;
+    }
+
+    .filters {
+      padding: 0 16px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field select {
+      width: 100%;
+    }
+
+    .question-map {
+      border-top: 1px solid var(--line);
+      padding: 14px;
+      max-height: 43vh;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .qdot {
+      min-width: 0;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .qdot.active {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--soft-blue);
+      font-weight: 700;
+    }
+
+    .qdot.done.ok {
+      border-color: #a6dfbd;
+      color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .qdot.done.bad {
+      border-color: #ffb8ae;
+      color: var(--red);
+      background: var(--soft-red);
+    }
+
+    .main {
+      overflow: hidden;
+    }
+
+    .question-card {
+      padding: 22px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    .tag.type {
+      color: var(--blue-dark);
+      background: var(--soft-blue);
+      border-color: #bfd7ff;
+    }
+
+    .question {
+      margin: 0 0 18px;
+      font-size: 22px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .option:hover {
+      border-color: #9fc4ff;
+      background: #fbfdff;
+    }
+
+    .option .key {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .option.selected {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+    }
+
+    .option.correct {
+      border-color: #7ad59b;
+      background: var(--soft-green);
+    }
+
+    .option.wrong {
+      border-color: #ffa79a;
+      background: var(--soft-red);
+    }
+
+    .answer-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    textarea, input.answer-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    textarea:focus, input.answer-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(31, 111, 235, .14);
+    }
+
+    .answer {
+      margin-top: 16px;
+      border: 1px solid #b9d3ff;
+      background: #f3f8ff;
+      border-radius: 8px;
+      padding: 14px;
+      display: none;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .answer.show {
+      display: block;
+    }
+
+    .answer strong {
+      color: var(--blue-dark);
+    }
+
+    .analysis {
+      margin-top: 12px;
+      border: 1px solid #ffd6a8;
+      background: #fff8ed;
+      border-radius: 8px;
+      padding: 14px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .analysis.show {
+      display: block;
+    }
+
+    .analysis strong {
+      color: #7a4a00;
+    }
+
+    .keyword-report {
+      margin-top: 8px;
+      color: #7a4a00;
+      font-size: 14px;
+    }
+
+    .feedback {
+      min-height: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feedback.ok { color: var(--green); }
+    .feedback.bad { color: var(--red); }
+    .feedback.warn { color: var(--amber); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding: 16px 22px;
+      background: #fbfcfe;
+    }
+
+    .left-actions, .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .empty {
+      padding: 48px 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .keyboard {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 22px 18px;
+    }
+
+    @media (max-width: 860px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .toolbar {
+        justify-content: flex-start;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+      }
+
+      .question-map {
+        max-height: none;
+        grid-template-columns: repeat(9, 1fr);
+      }
+
+      .question {
+        font-size: 19px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 16px;
+      }
+
+      .brand {
+        align-items: flex-start;
+      }
+
+      .mark {
+        width: 42px;
+        height: 42px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .question-map {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .question-card, .actions {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .actions {
+        align-items: stretch;
+      }
+
+      .left-actions, .right-actions, .btn {
+        width: 100%;
+      }
+
+      .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M8 9h16M8 23h16M10 9v14M22 9v14" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="8" cy="9" r="3" fill="#eaf2ff" stroke-width="2"/>
+            <circle cx="24" cy="9" r="3" fill="#eaf2ff" stroke-width="2"/>
+            <circle cx="8" cy="23" r="3" fill="#eaf2ff" stroke-width="2"/>
+            <circle cx="24" cy="23" r="3" fill="#eaf2ff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>网络基础刷题</h1>
+          <div class="sub">81 道题，支持单选、填空、简答练习和错题复刷</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="shuffleBtn" type="button">随机顺序</button>
+        <button class="btn" id="wrongBtn" type="button">只刷错题</button>
+        <button class="btn" id="resetBtn" type="button">清空进度</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel side">
+        <div class="stats">
+          <div class="progress" aria-label="完成进度"><div id="progressBar"></div></div>
+          <div class="stat-grid">
+            <div class="stat"><b id="doneCount">0</b><span>已完成</span></div>
+            <div class="stat"><b id="scoreCount">0%</b><span>正确率</span></div>
+            <div class="stat"><b id="wrongCount">0</b><span>错题</span></div>
+            <div class="stat"><b id="currentPos">1/81</b><span>当前位置</span></div>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="typeFilter">题型</label>
+            <select class="select" id="typeFilter">
+              <option value="all">全部题型</option>
+              <option value="简答题">简答题</option>
+              <option value="单选题">单选题</option>
+              <option value="填空题">填空题</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statusFilter">状态</label>
+            <select class="select" id="statusFilter">
+              <option value="all">全部状态</option>
+              <option value="todo">未完成</option>
+              <option value="done">已完成</option>
+              <option value="wrong">错题</option>
+              <option value="correct">已掌握</option>
+            </select>
+          </div>
+        </div>
+        <div class="question-map" id="questionMap" aria-label="题号导航"></div>
+      </aside>
+
+      <section class="panel main">
+        <div id="questionArea"></div>
+        <div class="keyboard">快捷键：上一题 ←，下一题 →，单选题可按 A/B/C/D 作答。</div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "type": "简答题", "question": "简述T568A和T568B线序。", "options": [], "answer": "T568A：绿白、绿、橙白、蓝、蓝白、橙、棕白、棕\nT568B：橙白、橙、绿白、蓝、蓝白、绿、棕白、棕", "correctKey": "", "correctText": "T568A：绿白、绿、橙白、蓝、蓝白、橙、棕白、棕\nT568B：橙白、橙、绿白、蓝、蓝白、绿、棕白、棕", "keywords": ["T568A", "绿白", "橙白", "蓝白", "棕白", "T568B"], "explanation": ""}, {"id": 2, "type": "简答题", "question": "如何通过ping命令判断网络连通性？请举例说明。", "options": [], "answer": "① 判断依据：如果收到回复且TTL值正常，说明网络连通；如果全部超时，说明网络不通或目标禁ping。\n② 举例说明：在命令行输入 ping 192.168.1.1。如果返回类似 Reply from 192.168.1.1: bytes=32 time<1ms TTL=64，说明本机到该IP的网络连通正常；如果返回 Request timed out，则说明网络中断或目标主机不可达。", "correctKey": "", "correctText": "① 判断依据：如果收到回复且TTL值正常，说明网络连通；如果全部超时，说明网络不通或目标禁ping。\n② 举例说明：在命令行输入 ping 192.168.1.1。如果返回类似 Reply from 192.168.1.1: bytes=32 time<1ms TTL=64，说明本机到该IP的网络连通正常；如果返回 Request timed out，则说明网络中断或目标主机不可达。", "keywords": ["判断依据", "如果收到回复且", "TTL", "值正常", "说明网络连通", "如果全部超时", "说明网络不通或目标禁", "ping", "举例说明", "在命令行输入", "192.168.1.1", "如果返回类似"], "explanation": ""}, {"id": 3, "type": "简答题", "question": "说明交换机与路由器的区别及适用场景。", "options": [], "answer": "① 工作层级与寻址方式：交换机工作在数据链路层，根据MAC地址转发数据帧；路由器工作在网络层，根据IP地址进行路由选择和转发数据包。\n② 广播域：交换机不能隔离广播域（所有端口在同一广播域）；路由器可以隔离广播域。\n③ 适用场景：交换机主要用于局域网（LAN）内部设备的高速互联与数据交换；路由器主要用于连接不同的网络，实现跨网段通信和路由寻址。", "correctKey": "", "correctText": "① 工作层级与寻址方式：交换机工作在数据链路层，根据MAC地址转发数据帧；路由器工作在网络层，根据IP地址进行路由选择和转发数据包。\n② 广播域：交换机不能隔离广播域（所有端口在同一广播域）；路由器可以隔离广播域。\n③ 适用场景：交换机主要用于局域网（LAN）内部设备的高速互联与数据交换；路由器主要用于连接不同的网络，实现跨网段通信和路由寻址。", "keywords": ["工作层级与寻址方式", "交换机工作在数据链路层", "MAC", "地址转发数据帧", "路由器工作在网络层", "IP", "地址进行路由选择和转发数据包", "广播域", "交换机不能隔离广播域", "所有端口在同一广播域", "路由器可以隔离广播域", "适用场景"], "explanation": ""}, {"id": 4, "type": "简答题", "question": "常见局域网的网络拓扑有哪几种？", "options": [], "answer": "星型、树型、总线型、环型、网状型", "correctKey": "", "correctText": "星型、树型、总线型、环型、网状型", "keywords": ["星型", "树型", "总线型", "环型", "网状型"], "explanation": ""}, {"id": 5, "type": "简答题", "question": "说明ARP协议的工作原理。", "options": [], "answer": "工作流程：当主机需要向同一局域网内的目标IP发送数据时，首先检查本地ARP缓存表。如果找到对应的MAC地址，则直接封装数据帧发送；如果未找到，主机会在局域网内广播发送一个ARP请求报文（包含目标IP），局域网内所有主机都会收到该请求，但只有IP地址匹配的目标主机会单播回复一个ARP响应报文（包含自己的MAC地址）。发送方收到响应后，将IP与MAC的映射关系存入本地ARP缓存表，并设置生存时间（TTL），以便后续通信直接使用。", "correctKey": "", "correctText": "工作流程：当主机需要向同一局域网内的目标IP发送数据时，首先检查本地ARP缓存表。如果找到对应的MAC地址，则直接封装数据帧发送；如果未找到，主机会在局域网内广播发送一个ARP请求报文（包含目标IP），局域网内所有主机都会收到该请求，但只有IP地址匹配的目标主机会单播回复一个ARP响应报文（包含自己的MAC地址）。发送方收到响应后，将IP与MAC的映射关系存入本地ARP缓存表，并设置生存时间（TTL），以便后续通信直接使用。", "keywords": ["工作流程", "当主机需要向同一局域网内的目标", "IP", "发送数据时", "首先检查本地", "ARP", "缓存表", "如果找到对应的", "MAC", "则直接封装数据帧发送", "如果未找到", "主机会在局域网内广播发送一个"], "explanation": ""}, {"id": 6, "type": "简答题", "question": "请简述什么是免费ARP（Gratuitous ARP）。", "options": [], "answer": "免费ARP（Gratuitous ARP）是指一台主机主动向外广播发送的ARP请求报文。在这个报文中，主机的“发送端IP地址”和“目标IP地址”是相同的（即查询自己的IP地址），它并不期望得到任何ARP响应，因此被称为“免费”。", "correctKey": "", "correctText": "免费ARP（Gratuitous ARP）是指一台主机主动向外广播发送的ARP请求报文。在这个报文中，主机的“发送端IP地址”和“目标IP地址”是相同的（即查询自己的IP地址），它并不期望得到任何ARP响应，因此被称为“免费”。", "keywords": ["免费", "ARP", "Gratuitous", "是指一台主机主动向外广播发送的", "请求报文", "在这个报文中", "主机的", "发送端", "IP", "目标", "是相同的", "即查询自己的"], "explanation": ""}, {"id": 7, "type": "简答题", "question": "简述子网划分的作用及步骤。", "options": [], "answer": "① 作用：1.减少网络中的广播流量，提高网络性能；2.提高网络安全性，便于按部门或功能进行逻辑隔离；3.更灵活、高效地分配IP地址，避免地址浪费。\n② 步骤：确定需要划分的子网数量或每个子网所需的主机数量；根据需求向主机位“借位”计算出新的子网掩码；根据新掩码计算出各个子网的网络地址、可用主机IP范围及广播地址。", "correctKey": "", "correctText": "① 作用：1.减少网络中的广播流量，提高网络性能；2.提高网络安全性，便于按部门或功能进行逻辑隔离；3.更灵活、高效地分配IP地址，避免地址浪费。\n② 步骤：确定需要划分的子网数量或每个子网所需的主机数量；根据需求向主机位“借位”计算出新的子网掩码；根据新掩码计算出各个子网的网络地址、可用主机IP范围及广播地址。", "keywords": ["作用", "1.", "减少网络中的广播流量", "提高网络性能", "2.", "提高网络安全性", "便于按部门或功能进行逻辑隔离", "3.", "更灵活", "高效地分配", "IP", "避免地址浪费"], "explanation": ""}, {"id": 8, "type": "简答题", "question": "简述OSI参考模型与TCP/IP模型的区别。", "options": [], "answer": "① 层次划分不同：OSI模型分为7层（物理层、数据链路层、网络层、传输层、会话层、表示层、应用层）；TCP/IP模型分为4层（网络接口层、网际层、传输层、应用层）。\n② 设计理念不同：OSI模型是理论上的国际标准，层次划分严谨但过于复杂；TCP/IP模型是实际应用的工业标准，更注重实用性和高效性", "correctKey": "", "correctText": "① 层次划分不同：OSI模型分为7层（物理层、数据链路层、网络层、传输层、会话层、表示层、应用层）；TCP/IP模型分为4层（网络接口层、网际层、传输层、应用层）。\n② 设计理念不同：OSI模型是理论上的国际标准，层次划分严谨但过于复杂；TCP/IP模型是实际应用的工业标准，更注重实用性和高效性", "keywords": ["层次划分不同", "OSI", "模型分为", "7", "物理层", "数据链路层", "网络层", "传输层", "会话层", "表示层", "应用层", "TCP/IP"], "explanation": ""}, {"id": 9, "type": "简答题", "question": "请写出IPV4的私有地址范围。配置私有地址的计算机通过什么技术可以和互联网上的计算机通信？", "options": [], "answer": "A类私有地址：10.0.0.0 ~ 10.255.255.255\nB类私有地址：172.16.0.0 ~ 172.31.255.255\nC类私有地址：192.168.0.0 ~ 192.168.255.255\n配置私有地址的计算机主要通过 NAT技术与互联网上的计算机通信。", "correctKey": "", "correctText": "A类私有地址：10.0.0.0 ~ 10.255.255.255\nB类私有地址：172.16.0.0 ~ 172.31.255.255\nC类私有地址：192.168.0.0 ~ 192.168.255.255\n配置私有地址的计算机主要通过 NAT技术与互联网上的计算机通信。", "keywords": ["A", "类私有地址", "10.0.0.0", "10.255.255.255", "B", "172.16.0.0", "172.31.255.255", "C", "192.168.0.0", "192.168.255.255", "配置私有地址的计算机主要通过", "NAT"], "explanation": ""}, {"id": 10, "type": "简答题", "question": "通过浏览器访问www.sina.com.cn，在此过程中，按照TCP/IP参考模型，从应用程到网络层用到了哪些协议？", "options": [], "answer": "应用层 HTTP/HTTPS, DNS 提供网页访问服务，将域名解析为IP地址\n传输层 TCP 建立可靠连接，确保数据按序、无差错传输\n网络层 IP, ARP 负责数据包的寻址、路由和转发，以及IP与MAC地址的转换", "correctKey": "", "correctText": "应用层 HTTP/HTTPS, DNS 提供网页访问服务，将域名解析为IP地址\n传输层 TCP 建立可靠连接，确保数据按序、无差错传输\n网络层 IP, ARP 负责数据包的寻址、路由和转发，以及IP与MAC地址的转换", "keywords": ["应用层", "HTTP/HTTPS", "DNS", "提供网页访问服务", "将域名解析为", "IP", "传输层", "TCP", "建立可靠连接", "确保数据按序", "无差错传输", "网络层"], "explanation": ""}, {"id": 11, "type": "单选题", "question": "因特网中发送邮件协议是(        )。", "options": [{"key": "A", "text": "FTP"}, {"key": "B", "text": "SMTP"}, {"key": "C", "text": "HTTP"}, {"key": "D", "text": "POP"}], "answer": "B. SMTP", "correctKey": "B", "correctText": "SMTP", "keywords": [], "explanation": "发送邮件使用 SMTP。FTP 用于文件传输，HTTP 用于网页访问，POP 主要用于收取邮件。"}, {"id": 12, "type": "单选题", "question": "下列选项哪个不属于网络操作系统的基本功能?(        )", "options": [{"key": "A", "text": "数据共享"}, {"key": "B", "text": "网络管理"}, {"key": "C", "text": "文字处理"}, {"key": "D", "text": "设备共享"}], "answer": "C. 文字处理", "correctKey": "C", "correctText": "文字处理", "keywords": [], "explanation": "网络操作系统负责共享、管理和设备访问等网络服务；文字处理是办公软件功能，不是网络操作系统基本功能。"}, {"id": 13, "type": "单选题", "question": "路由器故障诊断可以使用多种工具(        )。", "options": [{"key": "A", "text": "路由器诊断命令"}, {"key": "B", "text": "网络管理工具"}, {"key": "C", "text": "局域网或广域网分析仪在内的其他故障诊断工具"}, {"key": "D", "text": "以上都是"}], "answer": "D. 以上都是", "correctKey": "D", "correctText": "以上都是", "keywords": [], "explanation": "路由器故障诊断既可以用设备诊断命令，也可以用网管工具和协议分析工具，所以应选“以上都是”。"}, {"id": 14, "type": "单选题", "question": "IPv4地址中，B类地址的默认子网掩码是?(        )", "options": [{"key": "A", "text": "255.0.0.0"}, {"key": "B", "text": "255.255.0.0"}, {"key": "C", "text": "255.255.255.0"}, {"key": "D", "text": "255.255.255.255"}], "answer": "B. 255.255.0.0", "correctKey": "B", "correctText": "255.255.0.0", "keywords": [], "explanation": "IPv4 B 类地址默认网络位是前 16 位，因此默认子网掩码是 255.255.0.0。"}, {"id": 15, "type": "单选题", "question": "网络规划中，冗余设计不能(        )。", "options": [{"key": "A", "text": "提高链路可靠性"}, {"key": "B", "text": "增强负载能力"}, {"key": "C", "text": "提高数据安全性"}, {"key": "D", "text": "加快路由收敛"}], "answer": "D. 加快路由收敛", "correctKey": "D", "correctText": "加快路由收敛", "keywords": [], "explanation": "冗余设计主要提升可靠性、负载能力和一定的数据安全性；路由收敛速度取决于路由协议和配置，不是冗余本身直接保证的。"}, {"id": 16, "type": "单选题", "question": "(        )命令可以手工释放DHCP客户端的IP地址。", "options": [{"key": "A", "text": "ipconfig"}, {"key": "B", "text": "ipconfig/all"}, {"key": "C", "text": "ipconfig/release"}, {"key": "D", "text": "ipconfig/renew"}], "answer": "C. ipconfig/release", "correctKey": "C", "correctText": "ipconfig/release", "keywords": [], "explanation": "Windows 中释放 DHCP 地址的命令是 ipconfig /release；renew 是重新申请地址，all 是查看详细配置。"}, {"id": 17, "type": "单选题", "question": "在TCP三次握手中，第一次握手发送的报文标志位是什么?(        )", "options": [{"key": "A", "text": "SYN"}, {"key": "B", "text": "ACK"}, {"key": "C", "text": "FIN"}, {"key": "D", "text": "RST"}], "answer": "A. SYN", "correctKey": "A", "correctText": "SYN", "keywords": [], "explanation": "TCP 三次握手第一次由客户端发送 SYN，请求建立连接；ACK 是确认，FIN 是释放连接，RST 是复位连接。"}, {"id": 18, "type": "单选题", "question": "2.4GHz频段划分成11个互相覆盖的信道，中心频率间隔为(        )MHz。", "options": [{"key": "A", "text": "4"}, {"key": "B", "text": "5"}, {"key": "C", "text": "6"}, {"key": "D", "text": "7"}], "answer": "B. 5", "correctKey": "B", "correctText": "5", "keywords": [], "explanation": "2.4GHz Wi-Fi 相邻信道中心频率通常间隔 5MHz，所以选 5。"}, {"id": 19, "type": "单选题", "question": "某客户端可以ping通同网段内的部分计算机，原因可能是(        )。", "options": [{"key": "A", "text": "本机TCP/IP协议不能正常工作"}, {"key": "B", "text": "本机DNS服务器地址设置错误"}, {"key": "C", "text": "本机网络接口故障"}, {"key": "D", "text": "网络中存在访问过滤"}], "answer": "D. 网络中存在访问过滤", "correctKey": "D", "correctText": "网络中存在访问过滤", "keywords": [], "explanation": "能 ping 通部分同网段主机，说明本机协议栈和网卡基本可用，更可能是访问控制、防火墙或过滤策略导致部分主机不可达。"}, {"id": 20, "type": "单选题", "question": "当网络中充斥着大量广播包时，可以采取(        )措施解决问题。", "options": [{"key": "A", "text": "客户端通过DHCP获取IP地址"}, {"key": "B", "text": "增加接入层交换机"}, {"key": "C", "text": "创建VLAN来划分更小的广播域"}, {"key": "D", "text": "网络结构修改为仅有核心层和接入层"}], "answer": "C. 创建VLAN来划分更小的广播域", "correctKey": "C", "correctText": "创建VLAN来划分更小的广播域", "keywords": [], "explanation": "大量广播包应缩小广播域。VLAN 可以把一个二层网络划分成多个广播域，从而减少广播影响范围。"}, {"id": 21, "type": "单选题", "question": "下列IP地址中属于B类地址的是(        )。", "options": [{"key": "A", "text": "98.62.53.6"}, {"key": "B", "text": "130.53.42.10"}, {"key": "C", "text": "192.245.20.11"}, {"key": "D", "text": "221.121.16.12"}], "answer": "B. 130.53.42.10", "correctKey": "B", "correctText": "130.53.42.10", "keywords": [], "explanation": "传统分类地址中 B 类地址首字节范围是 128-191，130.53.42.10 落在该范围内。"}, {"id": 22, "type": "单选题", "question": "TCP协议的可靠传输通过什么机制保证?(        )", "options": [{"key": "A", "text": "三次握手"}, {"key": "B", "text": "确认应答与超时重传"}, {"key": "C", "text": "滑动窗口"}, {"key": "D", "text": "以上都是"}], "answer": "D. 以上都是", "correctKey": "D", "correctText": "以上都是", "keywords": [], "explanation": "TCP 可靠性依靠多种机制共同实现，包括连接建立、确认应答、超时重传和滑动窗口，因此选“以上都是”。"}, {"id": 23, "type": "单选题", "question": "在Wireshark抓包中，查看ARP请求的关键字段是?(        )", "options": [{"key": "A", "text": "Opcode=1"}, {"key": "B", "text": "Opcode=2"}, {"key": "C", "text": "Type=0x0800"}, {"key": "D", "text": "Protocol=1"}], "answer": "A. Opcode=1", "correctKey": "A", "correctText": "Opcode=1", "keywords": [], "explanation": "ARP 报文中 Opcode=1 表示请求，Opcode=2 表示响应；查看 ARP 请求应看 Opcode=1。"}, {"id": 24, "type": "单选题", "question": "交换机根据什么信息转发数据帧?(        )", "options": [{"key": "A", "text": "IP地址"}, {"key": "B", "text": "MAC地址"}, {"key": "C", "text": "端口号"}, {"key": "D", "text": "域名"}], "answer": "B. MAC地址", "correctKey": "B", "correctText": "MAC地址", "keywords": [], "explanation": "交换机工作在数据链路层，根据 MAC 地址表转发以太网帧，不依据 IP 或域名转发。"}, {"id": 25, "type": "单选题", "question": "以下哪种拓扑结构可靠性最高，但成本也最高?(        )", "options": [{"key": "A", "text": "总线型"}, {"key": "B", "text": "星型"}, {"key": "C", "text": "环型"}, {"key": "D", "text": "网状型"}], "answer": "D. 网状型", "correctKey": "D", "correctText": "网状型", "keywords": [], "explanation": "网状拓扑有多条冗余链路，可靠性最高，但链路和设备成本也最高。"}, {"id": 26, "type": "单选题", "question": "下列哪种WLAN设备被安装在计算机内或附加到计算机上，可以提供无线网络的接口?(        )", "options": [{"key": "A", "text": "接入点"}, {"key": "B", "text": "天线"}, {"key": "C", "text": "无线网卡"}, {"key": "D", "text": "无线中继器"}], "answer": "C. 无线网卡", "correctKey": "C", "correctText": "无线网卡", "keywords": [], "explanation": "无线网卡安装在计算机内或外接到计算机上，为终端提供 WLAN 接口；接入点是无线网络基础设施设备。"}, {"id": 27, "type": "单选题", "question": "在TCP/IP协议栈中，下面哪一组选项能够唯一地确定一个TCP连接?(        )", "options": [{"key": "A", "text": "源IP地址和源端口号"}, {"key": "B", "text": "源IP地址和目的端口号"}, {"key": "C", "text": "目的地址和源端口号"}, {"key": "D", "text": "源地址、目的地址、源端口号和目的端口号"}], "answer": "D. 源地址、目的地址、源端口号和目的端口号", "correctKey": "D", "correctText": "源地址、目的地址、源端口号和目的端口号", "keywords": [], "explanation": "一个 TCP 连接由四元组唯一确定：源地址、目的地址、源端口、目的端口。"}, {"id": 28, "type": "单选题", "question": "在企业网络中，划分VLAN的主要目的是?(        )", "options": [{"key": "A", "text": "扩大广播域"}, {"key": "B", "text": "隔离广播域，增强安全性"}, {"key": "C", "text": "提高物理层传输速率"}, {"key": "D", "text": "简化IP地址分配"}], "answer": "B. 隔离广播域，增强安全性", "correctKey": "B", "correctText": "隔离广播域，增强安全性", "keywords": [], "explanation": "VLAN 的主要作用是隔离广播域，并可按部门或业务划分逻辑网络，提高安全性和管理性。"}, {"id": 29, "type": "单选题", "question": "数据链路层的差错控制主要通过什么机制实现?(        )", "options": [{"key": "A", "text": "滑动窗口"}, {"key": "B", "text": "CRC校验"}, {"key": "C", "text": "流量控制"}, {"key": "D", "text": "路由选择"}], "answer": "B. CRC校验", "correctKey": "B", "correctText": "CRC校验", "keywords": [], "explanation": "数据链路层常用 CRC 对帧进行差错检测，判断传输过程中是否出现比特错误。"}, {"id": 30, "type": "单选题", "question": "以下哪个命令可查看本机IP配置信息?(        )", "options": [{"key": "A", "text": "ping"}, {"key": "B", "text": "ipconfig"}, {"key": "C", "text": "tracert"}, {"key": "D", "text": "netstat"}], "answer": "B. ipconfig", "correctKey": "B", "correctText": "ipconfig", "keywords": [], "explanation": "Windows 查看本机 IP 配置常用 ipconfig；ping 测连通性，tracert 查路径，netstat 查连接状态。"}, {"id": 31, "type": "单选题", "question": "以下关于以太网交换机的说法那些是正确的是(        )。", "options": [{"key": "A", "text": "使用以太网交换机可以隔离冲突域"}, {"key": "B", "text": "以太网交换机是一种工作在网络层的设备"}, {"key": "C", "text": "单一VLAN的以太网交换机可以隔离广播域"}, {"key": "D", "text": "生成树协议解决了以太网交换机组建虚拟私有网的需求"}], "answer": "A. 使用以太网交换机可以隔离冲突域", "correctKey": "A", "correctText": "使用以太网交换机可以隔离冲突域", "keywords": [], "explanation": "交换机每个端口通常是独立冲突域，所以能隔离冲突域；普通二层交换机不工作在网络层，也不能在单一 VLAN 内隔离广播域。"}, {"id": 32, "type": "单选题", "question": "下列关于OSI和TCP/IP体系结构说法错误的是(        )。", "options": [{"key": "A", "text": "OSI模型最大的优势是强化了服务、接口和协议的概念"}, {"key": "B", "text": "TCP/IP模型是事实上的工业标准"}, {"key": "C", "text": "TCP/P模型没有区分物理层和数据链路层这两个功能完全不同的层"}, {"key": "D", "text": "因特网的雏形来自于OSI参考模型"}], "answer": "D. 因特网的雏形来自于OSI参考模型", "correctKey": "D", "correctText": "因特网的雏形来自于OSI参考模型", "keywords": [], "explanation": "因特网的雏形来自 ARPANET 和 TCP/IP 体系，不是来自 OSI 参考模型，所以该说法错误。"}, {"id": 33, "type": "单选题", "question": "现有某个网站地址的最后一段是gov，那么一般情况下它属于什么机构?(        )", "options": [{"key": "A", "text": "教育机构"}, {"key": "B", "text": "网络中心"}, {"key": "C", "text": "商业机构"}, {"key": "D", "text": "政府机构"}], "answer": "D. 政府机构", "correctKey": "D", "correctText": "政府机构", "keywords": [], "explanation": "gov 是 government 的缩写，一般表示政府机构域名。"}, {"id": 34, "type": "单选题", "question": "汇聚层交换机应该实现多种功能，下面选项中，不属于汇聚层功能的是(        )。", "options": [{"key": "A", "text": "VLAN间的路由选择"}, {"key": "B", "text": "用户访问控制"}, {"key": "C", "text": "分组过滤"}, {"key": "D", "text": "组播管理"}], "answer": "B. 用户访问控制", "correctKey": "B", "correctText": "用户访问控制", "keywords": [], "explanation": "汇聚层常做 VLAN 间路由、过滤、组播等策略汇聚；用户接入控制更典型地属于接入层职责。"}, {"id": 35, "type": "单选题", "question": "tcp协议使用(        )次握手机制建立连接，当请求方发出连接请求后，等待对方回答，这样可以防止建立错误的连接。", "options": [{"key": "A", "text": "一"}, {"key": "B", "text": "二"}, {"key": "C", "text": "三"}, {"key": "D", "text": "四"}], "answer": "C. 三", "correctKey": "C", "correctText": "三", "keywords": [], "explanation": "TCP 建立连接使用三次握手：SYN、SYN+ACK、ACK。"}, {"id": 36, "type": "单选题", "question": "以下哪项是物理层的设备?(        )", "options": [{"key": "A", "text": "交换机"}, {"key": "B", "text": "路由器"}, {"key": "C", "text": "集线器"}, {"key": "D", "text": "防火墙"}], "answer": "C. 集线器", "correctKey": "C", "correctText": "集线器", "keywords": [], "explanation": "集线器是物理层设备，只负责比特信号再生和转发；交换机在数据链路层，路由器在网络层。"}, {"id": 37, "type": "单选题", "question": "以下不会在路由表里出现的是(        )。", "options": [{"key": "A", "text": "下一跳地址"}, {"key": "B", "text": "网络地址"}, {"key": "C", "text": "度量值"}, {"key": "D", "text": "MAC地址"}], "answer": "D. MAC地址", "correctKey": "D", "correctText": "MAC地址", "keywords": [], "explanation": "路由表记录目的网络、下一跳、接口和度量值等三层转发信息，不记录二层 MAC 地址。"}, {"id": 38, "type": "单选题", "question": "二层交换机存储设备地址的表叫做?(        )", "options": [{"key": "A", "text": "ARP表"}, {"key": "B", "text": "MAC表"}, {"key": "C", "text": "IP表"}, {"key": "D", "text": "EXCEL表"}], "answer": "B. MAC表", "correctKey": "B", "correctText": "MAC表", "keywords": [], "explanation": "二层交换机学习并保存 MAC 地址与端口的对应关系，这张表叫 MAC 地址表。"}, {"id": 39, "type": "单选题", "question": "以下关子WIFI6的说法中，错误的是(        )。", "options": [{"key": "A", "text": "支持完整版的MU-MIMO"}, {"key": "B", "text": "理论吞吐量最高可达9.6Gbps"}, {"key": "C", "text": "遵从协议802.11ax"}, {"key": "D", "text": "工作段在5GHZ"}], "answer": "D. 工作段在5GHZ", "correctKey": "D", "correctText": "工作段在5GHZ", "keywords": [], "explanation": "Wi-Fi 6 对应 802.11ax，可工作在 2.4GHz 和 5GHz，并不只工作在 5GHz，所以 D 错。"}, {"id": 40, "type": "单选题", "question": "以下哪个协议用于动态分配IP地址?(        )", "options": [{"key": "A", "text": "DNS"}, {"key": "B", "text": "DHCP"}, {"key": "C", "text": "ARP"}, {"key": "D", "text": "ICMP"}], "answer": "B. DHCP", "correctKey": "B", "correctText": "DHCP", "keywords": [], "explanation": "DHCP 用于自动、动态分配 IP 地址、网关、DNS 等网络参数。"}, {"id": 41, "type": "单选题", "question": "以下哪项属于网络层的安全威胁?(        )", "options": [{"key": "A", "text": "ARP欺骗"}, {"key": "B", "text": "SQL注入"}, {"key": "C", "text": "DDoS攻击"}, {"key": "D", "text": "跨站脚本(XSS)"}], "answer": "C. DDoS攻击", "correctKey": "C", "correctText": "DDoS攻击", "keywords": [], "explanation": "DDoS 可发生在网络层，通过大量流量或报文耗尽网络资源；SQL 注入和 XSS 属于应用层安全问题。"}, {"id": 42, "type": "单选题", "question": "DHCP客户端想要离开网络时发送哪种DHCP报文?(        )", "options": [{"key": "A", "text": "DHCP DISCOVER"}, {"key": "B", "text": "DHCP RELEASE"}, {"key": "C", "text": "DHCP REQUEST"}, {"key": "D", "text": "DHCP ACK"}], "answer": "B. DHCP RELEASE", "correctKey": "B", "correctText": "DHCP RELEASE", "keywords": [], "explanation": "DHCP 客户端主动释放租约、离开网络时发送 DHCP RELEASE 报文。"}, {"id": 43, "type": "单选题", "question": "关于免费 ARP，下面说法正确的是(        )。", "options": [{"key": "A", "text": "免费 ARP 报文的格式与普通 ARP 应答报文的格式相同"}, {"key": "B", "text": "免费 ARP 可以帮助更新旧的 IP 地址信息"}, {"key": "C", "text": "通过发送免费 ARP，可以确认 IP 地址是否有冲突"}, {"key": "D", "text": "免费 ARP 报文的格式与普通 ARP 请求报文的格式是相同的"}], "answer": "C. 通过发送免费 ARP，可以确认 IP 地址是否有冲突", "correctKey": "C", "correctText": "通过发送免费 ARP，可以确认 IP 地址是否有冲突", "keywords": [], "explanation": "免费 ARP 常用于检测 IP 地址冲突，也可让其他主机更新 ARP 缓存；题目要求单选时 C 最符合核心用途。"}, {"id": 44, "type": "单选题", "question": "子网掩码255.255.255.0对应的网络地址中，主机位有几位?(        )", "options": [{"key": "A", "text": "8位"}, {"key": "B", "text": "16位"}, {"key": "C", "text": "24位"}, {"key": "D", "text": "32位"}], "answer": "A. 8位", "correctKey": "A", "correctText": "8位", "keywords": [], "explanation": "255.255.255.0 等于 /24，IPv4 总长 32 位，因此主机位是 32-24=8 位。"}, {"id": 45, "type": "单选题", "question": "以下哪个协议用于将域名解析为IP地址?(        )", "options": [{"key": "A", "text": "DHCP"}, {"key": "B", "text": "DNS"}, {"key": "C", "text": "ARP"}, {"key": "D", "text": "FTP"}], "answer": "B. DNS", "correctKey": "B", "correctText": "DNS", "keywords": [], "explanation": "DNS 的作用是把域名解析成 IP 地址，便于主机根据地址访问目标。"}, {"id": 46, "type": "单选题", "question": "管理员发现交换机的二层转发表空间被占满，清空后短时间内仍然会被沾满，造成这种现象的原因可能是(        )。", "options": [{"key": "A", "text": "交换机内存故障"}, {"key": "B", "text": "存在环路造成广播风暴"}, {"key": "C", "text": "接入设备过多"}, {"key": "D", "text": "利用虚假的MAC进行攻击"}], "answer": "D. 利用虚假的MAC进行攻击", "correctKey": "D", "correctText": "利用虚假的MAC进行攻击", "keywords": [], "explanation": "短时间内大量虚假 MAC 地址填满交换机转发表，是典型 MAC 泛洪攻击现象。"}, {"id": 47, "type": "单选题", "question": "以下哪个命令可检测目标主机是否可达?(        )", "options": [{"key": "A", "text": "ipconfig"}, {"key": "B", "text": "ping"}, {"key": "C", "text": "netstat"}, {"key": "D", "text": "route"}], "answer": "B. ping", "correctKey": "B", "correctText": "ping", "keywords": [], "explanation": "ping 通过 ICMP 回显请求/应答检测目标主机是否可达。"}, {"id": 48, "type": "单选题", "question": "DHCP DISCOVER 报文的目的 IP 地址为?(        )", "options": [{"key": "A", "text": "224.0.0.2"}, {"key": "B", "text": "127.0.0.1"}, {"key": "C", "text": "224.0.0.1"}, {"key": "D", "text": "255.255.255.255"}], "answer": "D. 255.255.255.255", "correctKey": "D", "correctText": "255.255.255.255", "keywords": [], "explanation": "DHCP DISCOVER 是客户端初次发现服务器的广播报文，目的 IP 为 255.255.255.255。"}, {"id": 49, "type": "单选题", "question": "在VLAN划分中，交换机默认属于哪个VLAN?(        )", "options": [{"key": "A", "text": "VLAN 0"}, {"key": "B", "text": "VLAN 1"}, {"key": "C", "text": "VLAN 10"}, {"key": "D", "text": "VLAN 100"}], "answer": "B. VLAN 1", "correctKey": "B", "correctText": "VLAN 1", "keywords": [], "explanation": "交换机端口默认通常属于 VLAN 1。"}, {"id": 50, "type": "单选题", "question": "数据处理，包括数据的(        )、加工、传输、提供、公开等。", "options": [{"key": "A", "text": "收集、存储、使用"}, {"key": "B", "text": "分发、存储、利用"}, {"key": "C", "text": "采集、存储、分发"}, {"key": "D", "text": "核实、确定、使用"}], "answer": "A. 收集、存储、使用", "correctKey": "A", "correctText": "收集、存储、使用", "keywords": [], "explanation": "数据处理通常包括数据收集、存储、使用、加工、传输、提供、公开等活动。"}, {"id": 51, "type": "单选题", "question": "下列设备中，可隔绝广播风暴的是(        )。", "options": [{"key": "A", "text": "交换器"}, {"key": "B", "text": "网桥"}, {"key": "C", "text": "MODEM"}, {"key": "D", "text": "路由器"}], "answer": "D. 路由器", "correctKey": "D", "correctText": "路由器", "keywords": [], "explanation": "路由器隔离广播域，可以阻止广播风暴跨网段传播；交换机和网桥默认转发同一广播域内广播。"}, {"id": 52, "type": "单选题", "question": "以太网交换机的每一个端口可以看做一个(        )。", "options": [{"key": "A", "text": "冲突域"}, {"key": "B", "text": "广播域"}, {"key": "C", "text": "管理域"}, {"key": "D", "text": "阻塞域"}], "answer": "A. 冲突域", "correctKey": "A", "correctText": "冲突域", "keywords": [], "explanation": "交换机每个端口是一个独立冲突域；同一 VLAN 内仍属于同一广播域。"}, {"id": 53, "type": "单选题", "question": "Tracert诊断工具记录下每一个ICMP TTL超时消息的(        )，从而可以向用户提供报文到达目的地所经过的IP地址。", "options": [{"key": "A", "text": "目的端口"}, {"key": "B", "text": "源端口"}, {"key": "C", "text": "目的IP地址"}, {"key": "D", "text": "源IP地址"}], "answer": "D. 源IP地址", "correctKey": "D", "correctText": "源IP地址", "keywords": [], "explanation": "tracert 通过逐跳 TTL 超时消息获取沿途路由器返回报文的源 IP 地址。"}, {"id": 54, "type": "单选题", "question": "在OSI参考模型中，负责数据加密与解密的是哪一层?(        )", "options": [{"key": "A", "text": "网络层"}, {"key": "B", "text": "传输层"}, {"key": "C", "text": "表示层"}, {"key": "D", "text": "应用层"}], "answer": "C. 表示层", "correctKey": "C", "correctText": "表示层", "keywords": [], "explanation": "OSI 表示层负责数据表示、编码转换、压缩以及加密解密。"}, {"id": 55, "type": "单选题", "question": "下面(        )命令用于测试网络是否连通。", "options": [{"key": "A", "text": "telnet"}, {"key": "B", "text": "nslookup"}, {"key": "C", "text": "ping"}, {"key": "D", "text": "ftp"}], "answer": "C. ping", "correctKey": "C", "correctText": "ping", "keywords": [], "explanation": "ping 是最常用的网络连通性测试命令。"}, {"id": 56, "type": "单选题", "question": "防火墙默认过滤规则中，以下哪种策略更安全?(        )", "options": [{"key": "A", "text": "允许所有流量"}, {"key": "B", "text": "拒绝所有流量，除非明确允许"}, {"key": "C", "text": "允许内网访问外网"}, {"key": "D", "text": "允许已知端口流量"}], "answer": "B. 拒绝所有流量，除非明确允许", "correctKey": "B", "correctText": "拒绝所有流量，除非明确允许", "keywords": [], "explanation": "防火墙更安全的默认策略是默认拒绝，只有明确允许的流量才能通过。"}, {"id": 57, "type": "单选题", "question": "生成树协议(STP)的主要作用是?(        )", "options": [{"key": "A", "text": "提高网络带宽"}, {"key": "B", "text": "防止交换环路"}, {"key": "C", "text": "加速路由收敛"}, {"key": "D", "text": "加密数据传输"}], "answer": "B. 防止交换环路", "correctKey": "B", "correctText": "防止交换环路", "keywords": [], "explanation": "STP 通过阻塞冗余链路防止二层交换环路，避免广播风暴和 MAC 表震荡。"}, {"id": 58, "type": "单选题", "question": "在域名www.jxgzy.cn中，其中的www是域名组成中的(        )。", "options": [{"key": "A", "text": "网络名"}, {"key": "B", "text": "主机名"}, {"key": "C", "text": "机构名"}, {"key": "D", "text": "区位名"}], "answer": "B. 主机名", "correctKey": "B", "correctText": "主机名", "keywords": [], "explanation": "www 是具体主机或服务名，jxgzy.cn 是域名主体和顶级域的一部分。"}, {"id": 59, "type": "单选题", "question": "以下关于以太网交换机地址学习机制的说法中，错误的是(        )。", "options": [{"key": "A", "text": "交换机的初始MAC地址表为空"}, {"key": "B", "text": "交换机接收到数据帧后。如果没有相应的表项，则不转发该帧"}, {"key": "C", "text": "交换机通过读取输入帧中的源地址添加相应的MAC地址表项"}, {"key": "D", "text": "交换机的MAC地址表项是动态变化的"}], "answer": "B. 交换机接收到数据帧后。如果没有相应的表项，则不转发该帧", "correctKey": "B", "correctText": "交换机接收到数据帧后。如果没有相应的表项，则不转发该帧", "keywords": [], "explanation": "交换机收到未知目的 MAC 的帧时会泛洪到除入端口外的其他端口，不是直接不转发，所以 B 错。"}, {"id": 60, "type": "单选题", "question": "回应请求与应答报文的目的是对网络进行诊断和测试，使用它可以了解(        )。", "options": [{"key": "A", "text": "设备的可达性"}, {"key": "B", "text": "地址掩码的设置"}, {"key": "C", "text": "时钟的同步等情况"}, {"key": "D", "text": "路由器通告报文"}], "answer": "A. 设备的可达性", "correctKey": "A", "correctText": "设备的可达性", "keywords": [], "explanation": "ICMP 回显请求和应答用于确认设备是否可达，也就是 ping 的主要用途。"}, {"id": 61, "type": "单选题", "question": "在以太网交换机中哪种转发方法延迟较小(        )。", "options": [{"key": "A", "text": "全双工"}, {"key": "B", "text": "Cut-through"}, {"key": "C", "text": "Store-and-forward"}, {"key": "D", "text": "半双工"}], "answer": "B. Cut-through", "correctKey": "B", "correctText": "Cut-through", "keywords": [], "explanation": "Cut-through 转发收到目的地址后就开始转发，不等完整帧接收完成，因此延迟更小。"}, {"id": 62, "type": "单选题", "question": "以下哪个是标准的私网IP地址范围?(        )", "options": [{"key": "A", "text": "10.0.0.0/8"}, {"key": "B", "text": "172.16.0.0/16"}, {"key": "C", "text": "192.168.0.0/24"}, {"key": "D", "text": "以上都是"}], "answer": "D. 以上都是", "correctKey": "D", "correctText": "以上都是", "keywords": [], "explanation": "题目列出的 10.0.0.0/8、172.16.0.0/16、192.168.0.0/24 都属于私有地址范围内的网段，所以选以上都是。"}, {"id": 63, "type": "填空题", "question": "TCP三次握手的最后一步，客户端发送的报文标志位是________。", "options": [], "answer": "ACK", "correctKey": "", "correctText": "ACK", "keywords": ["ACK"], "explanation": "TCP 三次握手最后一步是客户端对服务器 SYN+ACK 的确认，因此标志位是 ACK。ACK 表示确认收到对方的同步确认报文，连接才正式建立。"}, {"id": 64, "type": "填空题", "question": "PPP协议是________层的典型协议。", "options": [], "answer": "数据链路", "correctKey": "", "correctText": "数据链路", "keywords": ["数据链路"], "explanation": "PPP 是点到点链路协议，负责在两台设备之间的数据帧封装、链路建立和认证等工作，所以属于数据链路层协议。"}, {"id": 65, "type": "填空题", "question": "常见的网络拓扑结构包括星型、总线型和________。", "options": [], "answer": "环型", "correctKey": "", "correctText": "环型", "keywords": ["环型"], "explanation": "常见拓扑包括星型、总线型、环型、树型、网状型等。题干已经给出星型和总线型，空缺处填常见基础拓扑“环型”。"}, {"id": 66, "type": "填空题", "question": "单工、半双工、________是三种基本的数据传输方式。", "options": [], "answer": "全双工", "correctKey": "", "correctText": "全双工", "keywords": ["全双工"], "explanation": "数据传输方式按通信方向分为单工、半双工、全双工。全双工表示双方可以同时发送和接收数据。"}, {"id": 67, "type": "填空题", "question": "防火墙的包过滤功能主要基于源IP地址、目的IP地址、源端口、目的端口、________进行规则匹配。", "options": [], "answer": "协议类型", "correctKey": "", "correctText": "协议类型", "keywords": ["协议类型"], "explanation": "包过滤防火墙匹配规则通常看五元组：源 IP、目的 IP、源端口、目的端口和协议类型，例如 TCP、UDP、ICMP。"}, {"id": 68, "type": "填空题", "question": "默认网关的作用是________。", "options": [], "answer": "连接不同网络", "correctKey": "", "correctText": "连接不同网络", "keywords": ["连接不同网络"], "explanation": "默认网关是本机访问其他网段时交给的下一跳设备，通常是路由器接口，因此作用是连接不同网络或转发跨网段流量。"}, {"id": 69, "type": "填空题", "question": "无线局域网的标准协议是________。", "options": [], "answer": "IEEE802.11", "correctKey": "", "correctText": "IEEE802.11", "keywords": ["IEEE802.11"], "explanation": "无线局域网 WLAN 的标准族是 IEEE 802.11，例如 802.11n、802.11ac、802.11ax 都属于这个标准体系。"}, {"id": 70, "type": "填空题", "question": "常用的有线传输介质中，传输距离远、抗干扰能力强的是________。", "options": [], "answer": "光纤", "correctKey": "", "correctText": "光纤", "keywords": ["光纤"], "explanation": "光纤用光信号传输，衰减小，不易受电磁干扰影响，所以传输距离远、抗干扰能力强。"}, {"id": 71, "type": "填空题", "question": "在OSI模型中，会话层的主要功能是建立、管理和________。", "options": [], "answer": "终止", "correctKey": "", "correctText": "终止", "keywords": ["终止"], "explanation": "OSI 会话层负责会话控制，核心动作是建立、管理和终止会话，所以空缺处填“终止”。"}, {"id": 72, "type": "填空题", "question": "在TCP协议中，三次握手过程中第二次交互的报文是________。", "options": [], "answer": "确认应答报文", "correctKey": "", "correctText": "确认应答报文", "keywords": ["确认应答报文"], "explanation": "TCP 三次握手第二次是服务器返回 SYN+ACK，本质是对客户端请求的确认并同步自己的序号，因此可称为确认应答报文。"}, {"id": 73, "type": "填空题", "question": "在Wireshark抓包中，查看TCP协议的关键字段是源端口、目的端口、序列号、确认号、________。", "options": [], "answer": "标志位", "correctKey": "", "correctText": "标志位", "keywords": ["标志位"], "explanation": "Wireshark 查看 TCP 时，端口和序列号之外还要看标志位，例如 SYN、ACK、FIN、RST，用来判断连接建立、确认和释放过程。"}, {"id": 74, "type": "填空题", "question": "IPv6地址的长度是________。", "options": [], "answer": "128位", "correctKey": "", "correctText": "128位", "keywords": ["128位"], "explanation": "IPv6 地址长度固定为 128 位，比 IPv4 的 32 位更长，因此地址空间更大。"}, {"id": 75, "type": "填空题", "question": "网络延迟的四个主要组成部分是________、传输延迟、处理延迟和排队延迟。", "options": [], "answer": "发送延迟", "correctKey": "", "correctText": "发送延迟", "keywords": ["发送延迟"], "explanation": "网络延迟通常由发送延迟、传播/传输延迟、处理延迟、排队延迟组成。题目给出后三项，缺少的是发送延迟。"}, {"id": 76, "type": "填空题", "question": "网络地址转换(NAT)主要工作在OSI模型的________层。", "options": [], "answer": "网络", "correctKey": "", "correctText": "网络", "keywords": ["网络"], "explanation": "NAT 改写 IP 地址，主要处理三层网络地址转换，因此主要工作在 OSI 网络层；端口地址转换还会涉及传输层端口。"}, {"id": 77, "type": "填空题", "question": "NAT技术分为静态NAT转换和________。", "options": [], "answer": "动态NAT", "correctKey": "", "correctText": "动态NAT", "keywords": ["动态NAT"], "explanation": "NAT 按映射方式常分为静态 NAT 和动态 NAT。静态 NAT 固定映射，动态 NAT 从地址池中临时分配映射。"}, {"id": 78, "type": "填空题", "question": "交换机的MAC地址表是通过学习数据帧的________动态建立的。", "options": [], "answer": "源MAC地址", "correctKey": "", "correctText": "源MAC地址", "keywords": ["源MAC地址"], "explanation": "交换机学习 MAC 地址表时读取进入端口数据帧的源 MAC 地址，把该 MAC 与入端口建立对应关系。"}, {"id": 79, "type": "填空题", "question": "在交换机中，MAC地址表的老化时间默认通常是________分钟。", "options": [], "answer": "5", "correctKey": "", "correctText": "5", "keywords": ["5"], "explanation": "交换机 MAC 地址表会老化，常见默认老化时间约为 300 秒，也就是 5 分钟，避免长期保存失效地址。"}, {"id": 80, "type": "填空题", "question": "IPv6地址的长度是________位。", "options": [], "answer": "128", "correctKey": "", "correctText": "128", "keywords": ["128"], "explanation": "IPv6 地址长度是 128 位。题目已经带“位”，所以只填数字 128 即可。"}, {"id": 81, "type": "填空题", "question": "网络协议是为网络中的数据交换而建立的规则、标准或________。", "options": [], "answer": "约定", "correctKey": "", "correctText": "约定", "keywords": ["约定"], "explanation": "网络协议是通信双方共同遵守的规则、标准或约定。没有共同约定，双方就无法正确理解数据格式和交互流程。"}];
+    const STORAGE_KEY = "network-basic-quiz-v1";
+    const state = {
+      order: QUESTIONS.map(q => q.id),
+      index: 0,
+      wrongOnly: false,
+      typeFilter: "all",
+      statusFilter: "all",
+      optionOrders: {},
+      answers: {}
+    };
+
+    const el = {
+      questionArea: document.getElementById("questionArea"),
+      questionMap: document.getElementById("questionMap"),
+      progressBar: document.getElementById("progressBar"),
+      doneCount: document.getElementById("doneCount"),
+      scoreCount: document.getElementById("scoreCount"),
+      wrongCount: document.getElementById("wrongCount"),
+      currentPos: document.getElementById("currentPos"),
+      typeFilter: document.getElementById("typeFilter"),
+      statusFilter: document.getElementById("statusFilter"),
+      shuffleBtn: document.getElementById("shuffleBtn"),
+      wrongBtn: document.getElementById("wrongBtn"),
+      resetBtn: document.getElementById("resetBtn")
+    };
+
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (saved && typeof saved === "object") {
+          state.answers = saved.answers || {};
+          state.optionOrders = saved.optionOrders || {};
+          state.order = Array.isArray(saved.order) && saved.order.length ? saved.order : state.order;
+          state.index = Number.isInteger(saved.index) ? saved.index : 0;
+        }
+      } catch (err) {
+        state.answers = {};
+      }
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        answers: state.answers,
+        optionOrders: state.optionOrders,
+        order: state.order,
+        index: state.index
+      }));
+    }
+
+    function questionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function normalize(value) {
+      return String(value || "")
+        .replace(/\s+/g, "")
+        .replace(/[。；;，,、.："“”'‘’（）()\[\]【】]/g, "")
+        .toLowerCase();
+    }
+
+    function keywordHit(value, keyword) {
+      const text = normalize(value);
+      const key = normalize(keyword);
+      if (!key) return false;
+      return text.includes(key) || key.includes(text);
+    }
+
+    function evaluateAnswer(q, value) {
+      const user = String(value || "").trim();
+      if (!user) {
+        return { correct: false, matched: [], missing: q.keywords || [], reason: "还没有输入答案。" };
+      }
+
+      if (q.type === "填空题") {
+        const answer = q.answer || "";
+        const correct = normalize(user) === normalize(answer) || keywordHit(user, answer) || (q.keywords || []).some(key => keywordHit(user, key));
+        return {
+          correct,
+          matched: correct ? [answer] : [],
+          missing: correct ? [] : [answer],
+          reason: correct ? "填空题按核心词判断，你的答案已包含正确要点。" : "填空题不要求逐字一样，但需要包含正确答案的核心词。"
+        };
+      }
+
+      const keywords = q.keywords || [];
+      const matched = keywords.filter(key => keywordHit(user, key));
+      const missing = keywords.filter(key => !keywordHit(user, key));
+      const needed = Math.max(1, Math.ceil(Math.min(keywords.length, 6) * 0.6));
+      const correct = matched.length >= needed;
+      return {
+        correct,
+        matched,
+        missing,
+        reason: correct
+          ? `简答题按关键点判断：命中 ${matched.length} 个要点，达到通过标准。`
+          : `简答题按关键点判断：目前命中 ${matched.length} 个要点，建议补充缺失要点。`
+      };
+    }
+
+    function recordFor(q) {
+      return state.answers[q.id] || null;
+    }
+
+    function isDone(q) {
+      return Boolean(recordFor(q)?.done);
+    }
+
+    function isCorrect(q) {
+      return recordFor(q)?.correct === true;
+    }
+
+    function isWrong(q) {
+      return recordFor(q)?.done && recordFor(q)?.correct === false;
+    }
+
+    function filteredIds() {
+      return state.order.filter(id => {
+        const q = questionById(id);
+        if (!q) return false;
+        if (state.wrongOnly && !isWrong(q)) return false;
+        if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
+        if (state.statusFilter === "todo" && isDone(q)) return false;
+        if (state.statusFilter === "done" && !isDone(q)) return false;
+        if (state.statusFilter === "wrong" && !isWrong(q)) return false;
+        if (state.statusFilter === "correct" && !isCorrect(q)) return false;
+        return true;
+      });
+    }
+
+    function currentQuestion() {
+      const ids = filteredIds();
+      if (!ids.length) return null;
+      if (state.index >= ids.length) state.index = ids.length - 1;
+      if (state.index < 0) state.index = 0;
+      return questionById(ids[state.index]);
+    }
+
+    function updateStats() {
+      const done = QUESTIONS.filter(isDone).length;
+      const correct = QUESTIONS.filter(isCorrect).length;
+      const wrong = QUESTIONS.filter(isWrong).length;
+      const rate = done ? Math.round(correct / done * 100) : 0;
+      const ids = filteredIds();
+      el.doneCount.textContent = done;
+      el.scoreCount.textContent = rate + "%";
+      el.wrongCount.textContent = wrong;
+      el.currentPos.textContent = ids.length ? `${state.index + 1}/${ids.length}` : "0/0";
+      el.progressBar.style.width = `${Math.round(done / QUESTIONS.length * 100)}%`;
+      el.wrongBtn.classList.toggle("primary", state.wrongOnly);
+    }
+
+    function renderMap() {
+      const active = currentQuestion();
+      el.questionMap.innerHTML = "";
+      filteredIds().forEach((id, idx) => {
+        const q = questionById(id);
+        const btn = document.createElement("button");
+        btn.className = "qdot";
+        if (active && active.id === id) btn.classList.add("active");
+        if (isDone(q)) btn.classList.add("done", isCorrect(q) ? "ok" : "bad");
+        btn.type = "button";
+        btn.textContent = id;
+        btn.title = `${id}. ${q.type}`;
+        btn.addEventListener("click", () => {
+          state.index = idx;
+          save();
+          render();
+        });
+        el.questionMap.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function shuffled(values) {
+      const copy = [...values];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getOptionOrder(q) {
+      if (q.type !== "单选题") return [];
+      const keys = q.options.map(opt => opt.key);
+      const saved = state.optionOrders[q.id];
+      if (Array.isArray(saved) && saved.length === keys.length && saved.every(key => keys.includes(key))) {
+        return saved;
+      }
+      const order = shuffled(keys);
+      state.optionOrders[q.id] = order;
+      save();
+      return order;
+    }
+
+    function orderedOptions(q) {
+      const order = getOptionOrder(q);
+      return order.map(key => q.options.find(opt => opt.key === key)).filter(Boolean);
+    }
+
+    function optionText(q, key) {
+      const opt = q.options.find(item => item.key === key);
+      return opt ? opt.text : "";
+    }
+
+    function explanationText(q, rec) {
+      if (!rec || (!rec.done && !rec.showAnswer)) return "";
+      if (q.type === "单选题") {
+        if (rec.correct !== false && !rec.showAnswer) return "";
+        const picked = rec.value ? `${rec.value}. ${optionText(q, rec.value)}` : "未选择";
+        const right = `${q.correctKey}. ${q.correctText}`;
+        const why = q.explanation || "正确选项更符合题干中的网络概念定义。";
+        return `你选择了「${picked}」，正确答案是「${right}」。${why}`;
+      }
+      if (q.type === "填空题") {
+        const base = q.explanation || `这个空的核心答案是「${q.answer}」，填写时关键是表达出这个概念。`;
+        if (!rec.done) return `${base} 参考答案：${q.answer}`;
+        const status = rec.correct ? "你的答案已覆盖核心答案。" : "你的答案还没有覆盖核心答案。";
+        return `${status} ${base} 参考答案：${q.answer}`;
+      }
+      const matched = rec.matched?.length ? `已命中：${rec.matched.join("、")}。` : "暂未命中明显关键点。";
+      const missing = rec.missing?.length ? `还可补充：${rec.missing.slice(0, 8).join("、")}。` : "关键点已基本覆盖。";
+      return `${rec.reason || ""} ${matched} ${missing} 参考答案：${q.answer}`;
+    }
+
+    function renderSingleChoice(q, rec) {
+      const chosen = rec?.value || "";
+      const answered = Boolean(rec?.done);
+      const options = orderedOptions(q);
+      return `
+        <div class="options">
+          ${options.map(opt => {
+            const classes = ["option"];
+            if (chosen === opt.key) classes.push("selected");
+            if (answered && opt.key === q.correctKey) classes.push("correct");
+            if (answered && chosen === opt.key && chosen !== q.correctKey) classes.push("wrong");
+            return `<button class="${classes.join(" ")}" type="button" data-choice="${opt.key}">
+              <span class="key">${opt.key}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderTextAnswer(q, rec) {
+      const value = rec?.value || "";
+      const isFill = q.type === "填空题";
+      return `
+        <div class="answer-box">
+          ${isFill
+            ? `<input class="answer-input" id="textAnswer" value="${escapeHtml(value)}" placeholder="输入答案后点击检查">`
+            : `<textarea id="textAnswer" placeholder="先自己写答案，再查看参考答案">${escapeHtml(value)}</textarea>`}
+          <div class="feedback ${rec?.done ? (rec.correct ? "ok" : "bad") : ""}" id="feedback">
+            ${rec?.done ? (rec.correct ? (rec.reason || "关键点已覆盖") : (rec.reason || "需要复习")) : "还未作答"}
+          </div>
+          ${rec?.done && q.type !== "单选题" ? `<div class="keyword-report">${rec.matched?.length ? `已命中：${escapeHtml(rec.matched.join("、"))}` : "已命中：暂无"}<br>${rec.missing?.length ? `待补充：${escapeHtml(rec.missing.slice(0, 8).join("、"))}` : "待补充：无"}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function render() {
+      const q = currentQuestion();
+      updateStats();
+      renderMap();
+
+      if (!q) {
+        el.questionArea.innerHTML = `<div class="empty">当前筛选下没有题目。可以切换筛选条件，或清空错题模式。</div>`;
+        return;
+      }
+
+      const savedRec = recordFor(q);
+      const redoFresh = state.wrongOnly && savedRec?.correct === false && !savedRec?.redoAttempt;
+      const rec = redoFresh ? null : savedRec;
+      const body = q.type === "单选题" ? renderSingleChoice(q, rec) : renderTextAnswer(q, rec);
+      const answerShown = rec?.showAnswer || rec?.done;
+      const analysis = explanationText(q, rec);
+      el.questionArea.innerHTML = `
+        <article class="question-card">
+          <div class="meta">
+            <span class="tag type">${q.type}</span>
+            <span class="tag">第 ${q.id} 题</span>
+            <span class="tag">${isDone(q) ? (isCorrect(q) ? "已掌握" : "错题") : "未完成"}</span>
+          </div>
+          <h2 class="question">${escapeHtml(q.question)}</h2>
+          ${body}
+          <div class="answer ${answerShown ? "show" : ""}" id="answerBlock"><strong>正确答案：</strong> ${escapeHtml(q.answer)}</div>
+          <div class="analysis ${analysis ? "show" : ""}" id="analysisBlock"><strong>解析：</strong> ${escapeHtml(analysis).replace(/^解析：/, "")}</div>
+        </article>
+        <div class="actions">
+          <div class="left-actions">
+            <button class="btn" type="button" id="prevBtn">上一题</button>
+            <button class="btn" type="button" id="nextBtn">下一题</button>
+          </div>
+          <div class="right-actions">
+            ${q.type !== "单选题" ? `<button class="btn primary" type="button" id="checkBtn">${q.type === "填空题" ? "检查答案" : "检查要点"}</button>` : ""}
+            <button class="btn" type="button" id="markWrongBtn">标记未掌握</button>
+            <button class="btn primary" type="button" id="showAnswerBtn">显示答案</button>
+          </div>
+        </div>
+      `;
+
+      bindQuestionEvents(q);
+      save();
+      updateStats();
+      renderMap();
+    }
+
+    function setRecord(q, patch) {
+      const nextPatch = state.wrongOnly ? { ...patch, redoAttempt: true } : patch;
+      state.answers[q.id] = {
+        ...(state.answers[q.id] || {}),
+        ...nextPatch
+      };
+      save();
+    }
+
+    function bindQuestionEvents(q) {
+      document.getElementById("prevBtn")?.addEventListener("click", prev);
+      document.getElementById("nextBtn")?.addEventListener("click", next);
+      document.getElementById("showAnswerBtn")?.addEventListener("click", () => {
+        setRecord(q, { showAnswer: true });
+        document.getElementById("answerBlock")?.classList.add("show");
+      });
+
+      document.querySelectorAll("[data-choice]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const value = btn.dataset.choice;
+          const correct = value === q.correctKey;
+          setRecord(q, { value, correct, done: true, showAnswer: true });
+          render();
+        });
+      });
+
+      const textAnswer = document.getElementById("textAnswer");
+      if (textAnswer) {
+        textAnswer.addEventListener("input", () => {
+          setRecord(q, { value: textAnswer.value });
+        });
+      }
+
+      document.getElementById("checkBtn")?.addEventListener("click", () => {
+        const value = textAnswer?.value || "";
+        const result = evaluateAnswer(q, value);
+        setRecord(q, { value, correct: result.correct, done: true, showAnswer: true, matched: result.matched, missing: result.missing, reason: result.reason });
+        render();
+      });
+
+      document.getElementById("markWrongBtn")?.addEventListener("click", () => {
+        const current = recordFor(q);
+        const hidingOldWrong = state.wrongOnly && current?.correct === false && !current?.redoAttempt;
+        const value = hidingOldWrong ? "" : (textAnswer?.value ?? current?.value ?? "");
+        const result = evaluateAnswer(q, value);
+        setRecord(q, { value, correct: false, done: true, showAnswer: true, matched: result.matched, missing: result.missing, reason: "已手动标记为未掌握。" });
+        render();
+      });
+    }
+
+    function next() {
+      const ids = filteredIds();
+      if (!ids.length) return;
+      state.index = Math.min(ids.length - 1, state.index + 1);
+      render();
+    }
+
+    function prev() {
+      state.index = Math.max(0, state.index - 1);
+      render();
+    }
+
+    function shuffle() {
+      const all = [...QUESTIONS.map(q => q.id)];
+      const shuffledQuestions = shuffled(all);
+      state.order = shuffledQuestions;
+      state.optionOrders = {};
+      QUESTIONS.filter(q => q.type === "单选题").forEach(q => {
+        state.optionOrders[q.id] = shuffled(q.options.map(opt => opt.key));
+      });
+      state.index = 0;
+      render();
+    }
+
+    el.shuffleBtn.addEventListener("click", shuffle);
+    el.wrongBtn.addEventListener("click", () => {
+      state.wrongOnly = !state.wrongOnly;
+      if (state.wrongOnly) {
+        Object.values(state.answers).forEach(answer => {
+          if (answer && answer.correct === false) delete answer.redoAttempt;
+        });
+      }
+      state.index = 0;
+      render();
+    });
+    el.resetBtn.addEventListener("click", () => {
+      if (!confirm("确定要清空本网页的刷题进度吗？")) return;
+      state.answers = {};
+      state.index = 0;
+      save();
+      render();
+    });
+    el.typeFilter.addEventListener("change", () => {
+      state.typeFilter = el.typeFilter.value;
+      state.index = 0;
+      render();
+    });
+    el.statusFilter.addEventListener("change", () => {
+      state.statusFilter = el.statusFilter.value;
+      state.index = 0;
+      render();
+    });
+
+    window.addEventListener("keydown", event => {
+      if (event.target.matches("input, textarea, select")) return;
+      const q = currentQuestion();
+      if (event.key === "ArrowRight") next();
+      if (event.key === "ArrowLeft") prev();
+      if (q?.type === "单选题" && /^[abcd]$/i.test(event.key)) {
+        const key = event.key.toUpperCase();
+        const option = document.querySelector(`[data-choice="${key}"]`);
+        option?.click();
+      }
+    });
+
+    load();
+    render();
+  </script>
+</body>
+</html>
